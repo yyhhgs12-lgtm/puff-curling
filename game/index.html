@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puff Curling · 泡泡冰壶</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game-canvas" width="1280" height="720" aria-label="Puff Curling game board"></canvas>
+
+  <!-- Frosted-glass scoreboard: English labels stay visible for judges and players alike. -->
+  <header id="hud" aria-live="polite">
+    <div class="hud-brand">🥌 Puff Curling</div>
+    <div class="hud-chip" id="hud-end">End 1 / 4</div>
+    <div class="hud-chip score-chip" id="hud-score">Score&nbsp; <b class="pink">You 0</b> — <b class="blue">0 AI</b></div>
+    <div class="hud-chip" id="hud-hammer">Hammer: You 🔨</div>
+    <div class="hud-chip" id="hud-turn">Your turn</div>
+    <div class="hud-stones" id="hud-stones" title="Stones remaining this end"></div>
+    <button id="btn-mute" class="hud-btn" type="button" title="Mute (M)">🔊</button>
+    <button id="btn-restart" class="hud-btn" type="button" title="Restart match (R)">↻</button>
+  </header>
+
+  <footer id="hint-bar">
+    <span id="hint-text">Drag on the ice to aim, release to throw.</span>
+    <span id="curl-indicator">Curl: Straight (A / D)</span>
+    <span id="power-wrap"><span id="power-label">Power</span><span id="power-track"><span id="power-fill"></span></span></span>
+  </footer>
+
+  <!-- Start menu -->
+  <section id="menu-overlay" class="overlay">
+    <div class="panel menu-panel">
+      <h1>Puff Curling</h1>
+      <p class="subtitle">泡泡冰壶 · a cozy curling duel with a seal referee</p>
+      <p class="howto">
+        🎯 <b>Drag</b> on the ice to aim — the dotted line previews the curl — then <b>release</b> to throw.<br>
+        🧹 While your stone slides, <b>wiggle the mouse fast</b> in front of it to sweep: sweeping melts friction and stretches the shot.<br>
+        🔨 4 ends, 4 stones each per end. Closest stone to the button scores. Last stone of the end is the <b>Hammer</b>.
+      </p>
+      <p class="difficulty-label">AI difficulty</p>
+      <div class="difficulty-row" role="group" aria-label="AI difficulty">
+        <button type="button" class="difficulty-btn" data-difficulty="rookie">🌱 Rookie 萌新</button>
+        <button type="button" class="difficulty-btn selected" data-difficulty="pro">⭐ Pro 进阶</button>
+        <button type="button" class="difficulty-btn" data-difficulty="master">👑 Master 大师</button>
+      </div>
+      <button type="button" id="btn-start" class="big-btn">Start Match 开始比赛</button>
+      <p class="keys">Keys: Space confirm · M mute · R restart · A/D curl</p>
+    </div>
+  </section>
+
+  <!-- End summary / final result -->
+  <section id="summary-overlay" class="overlay hidden">
+    <div class="panel summary-panel">
+      <h2 id="summary-title">End 1 complete</h2>
+      <p id="summary-body"></p>
+      <p id="summary-score" class="summary-score"></p>
+      <button type="button" id="btn-next" class="big-btn">Next End 下一局</button>
+    </div>
+  </section>
+
+  <div id="autotest-result" hidden></div>
+</main>
+<script src="js/config.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
